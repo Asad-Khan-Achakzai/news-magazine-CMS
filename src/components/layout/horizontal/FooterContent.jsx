@@ -1,0 +1,29 @@
+'use client'
+
+// Third-party Imports
+import classnames from 'classnames'
+
+// Hook Imports
+import useHorizontalNav from '@menu/hooks/useHorizontalNav'
+
+// Util Imports
+import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
+
+const FooterContent = () => {
+  const { isBreakpointReached } = useHorizontalNav()
+
+  return (
+    <div
+      className={classnames(horizontalLayoutClasses.footerContent, 'flex items-center justify-between flex-wrap gap-4')}
+    >
+      <p>
+        <span className='text-textSecondary'>{`© ${new Date().getFullYear()} Health News CMS`}</span>
+      </p>
+      {!isBreakpointReached && (
+        <p className='text-textSecondary'>Editorial workspace for Health News</p>
+      )}
+    </div>
+  )
+}
+
+export default FooterContent
